@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IXORAS HOTEL | Votre confort, notre priorité à Kinshasa</title>
+    <meta name="description" content="Ixoras Hotel à Kinshasa (Limete). Un séjour d’exception entre élégance, calme et service professionnel. Chambres luxueuses, Wi-Fi haut débit, sécurité 24/7.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepBlack: '#0B0B0B',
+                        gold: '#C8A951',
+                        goldHover: '#B39440',
+                        pureWhite: '#FFFFFF',
+                        lightGray: '#F5F5F5',
+                        darkGray: '#1A1A1A'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(11, 11, 11, 0.4), rgba(11, 11, 11, 0.9)), url('https://images.unsplash.com/photo-1542314831-c6a4d14d8379?auto=format&fit=crop&w=1920&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for specific animations and luxury feel -->
+    <style>
+        body {
+            background-color: #0B0B0B;
+            color: #FFFFFF;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8A951;
+            border-radius: 4px;
+        }
+
+        /* Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.2s; }
+        .reveal-delay-2 { transition-delay: 0.4s; }
+
+        /* Image Hover Zoom */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom-container img {
+            transition: transform 0.7s ease;
+        }
+        .img-zoom-container:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Gold underline animation on hover */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #C8A951;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Glassmorphism for Navbar on scroll */
+        .nav-scrolled {
+            background: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(200, 169, 81, 0.2);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+        }
+
+        /* Testimonial Quote Icon */
+        .quote-icon {
+            opacity: 0.1;
+            font-size: 4rem;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-gold selection:text-deepBlack">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center">
+        <a href="#" class="font-serif text-2xl md:text-3xl font-bold text-gold tracking-widest uppercase">
+            Ixoras <span class="text-pureWhite font-light">Hotel</span>
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+            <a href="#about" class="nav-link hover:text-gold transition-colors">À Propos</a>
+            <a href="#rooms" class="nav-link hover:text-gold transition-colors">Chambres</a>
+            <a href="#services" class="nav-link hover:text-gold transition-colors">Services</a>
+            <a href="#gallery" class="nav-link hover:text-gold transition-colors">Galerie</a>
+            <a href="#contact" class="nav-link hover:text-gold transition-colors">Contact</a>
+            <a href="https://wa.me/243000000000" target="_blank" class="bg-gold text-deepBlack px-6 py-2.5 rounded hover:bg-goldHover transition-colors font-semibold shadow-[0_0_15px_rgba(200,169,81,0.3)]">
+                Réserver
+            </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-gold text-2xl focus:outline-none">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-deepBlack z-40 hidden flex-col items-center justify-center space-y-8 text-xl font-serif">
+        <a href="#about" class="mobile-link hover:text-gold transition-colors">À Propos</a>
+        <a href="#rooms" class="mobile-link hover:text-gold transition-colors">Chambres</a>
+        <a href="#services" class="mobile-link hover:text-gold transition-colors">Services</a>
+        <a href="#gallery" class="mobile-link hover:text-gold transition-colors">Galerie</a>
+        <a href="#contact" class="mobile-link hover:text-gold transition-colors">Contact</a>
+        <button id="close-menu-btn" class="absolute top-8 right-8 text-gold text-3xl focus:outline-none">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- 1. HERO SECTION -->
+    <header class="relative h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat bg-fixed" style="background-image: url('images/hero-garage.jpg');">
+        <div class="text-center px-4 max-w-4xl z-10 mt-16">
+            <span class="block text-gold font-medium tracking-[0.2em] uppercase mb-4 reveal text-sm md:text-base">Bienvenue à Kinshasa</span>
+            <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 reveal reveal-delay-1 text-pureWhite">
+                Votre confort, notre <br/><span class="text-gold italic font-light">priorité absolue</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl mb-10 font-light max-w-2xl mx-auto reveal reveal-delay-2">
+                Un séjour d’exception entre élégance, calme et service professionnel. Le repère idéal pour vos voyages d'affaires et moments de détente.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal reveal-delay-2">
+                <a href="https://wa.me/243000000000" target="_blank" class="w-full sm:w-auto bg-gold text-deepBlack px-8 py-4 rounded hover:bg-goldHover transition-all font-semibold tracking-wide flex items-center justify-center gap-2 group">
+                    <span>Réserver maintenant</span>
+                    <i class="fab fa-whatsapp text-lg group-hover:scale-110 transition-transform"></i>
+                </a>
+                <a href="#rooms" class="w-full sm:w-auto border border-gold text-gold px-8 py-4 rounded hover:bg-gold hover:text-deepBlack transition-all font-medium tracking-wide">
+                    Voir les chambres
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <a href="#about" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-gold animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </a>
+    </header>
+
+    <!-- 2. À PROPOS -->
+    <section id="about" class="py-24 px-6 md:px-12 bg-darkGray relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <span class="text-gold uppercase tracking-widest text-sm font-semibold mb-2 block">L'Expérience Ixoras</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">Luxe, calme et <br/><span class="text-gold italic">volupté</span> à Limete</h2>
+                <p class="text-gray-400 mb-6 font-light leading-relaxed">
+                    Situé dans un quartier stratégique et sécurisé de Kinshasa, l'Ixoras Hotel redéfinit les standards de l'hospitalité. Conçu pour répondre aux exigences des voyageurs internationaux et des hommes d'affaires, notre établissement offre une oasis de tranquillité au cœur de la capitale congolaise.
+                </p>
+                <p class="text-gray-400 mb-8 font-light leading-relaxed">
+                    De nos chambres climatisées au design épuré à notre connexion Wi-Fi haut débit, en passant par un service de petit-déjeuner raffiné et des infrastructures énergétiques garantissant un confort 24h/24, chaque détail a été pensé pour votre sérénité.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-6 mb-8 border-t border-gray-800 pt-8">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-shield-alt text-gold text-xl"></i>
+                        <span class="text-sm font-medium">Sécurité 24/7</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-bolt text-gold text-xl"></i>
+                        <span class="text-sm font-medium">Énergie Garantie</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-parking text-gold text-xl"></i>
+                        <span class="text-sm font-medium">Parking Privé</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-coffee text-gold text-xl"></i>
+                        <span class="text-sm font-medium">Petit-déjeuner inclus</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative reveal reveal-delay-1 h-[500px] img-zoom-container rounded-lg shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80" alt="Réception Ixoras Hotel" class="w-full h-full object-cover rounded-lg">
+                <!-- Decorative element -->
+                <div class="absolute -bottom-6 -left-6 w-32 h-32 border-b-2 border-l-2 border-gold z-[-1]"></div>
+                <div class="absolute -top-6 -right-6 w-32 h-32 border-t-2 border-r-2 border-gold z-[-1]"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. NOS CHAMBRES -->
+    <section id="rooms" class="py-24 px-6 md:px-12 bg-deepBlack">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="text-gold uppercase tracking-widest text-sm font-semibold mb-2 block">Hébergement</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold">Nos Chambres <span class="text-gold italic">&</span> Suites</h2>
+                <div class="w-24 h-1 bg-gold mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Chambre 1 -->
+                <div class="bg-darkGray rounded-lg overflow-hidden group reveal">
+                    <div class="h-64 img-zoom-container relative">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=600&q=80" alt="Chambre Standard" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-deepBlack/80 backdrop-blur px-3 py-1 text-gold text-sm font-semibold rounded">
+                            À partir de 120$
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl font-bold mb-3">Chambre Standard</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2">L'alliance parfaite du confort et de la fonctionnalité. Idéale pour les courts séjours professionnels.</p>
+                        
+                        <div class="flex items-center gap-4 mb-8 text-gray-300 text-sm">
+                            <span title="Lit King Size"><i class="fas fa-bed text-gold"></i> King</span>
+                            <span title="Climatisation"><i class="fas fa-snowflake text-gold"></i> Clim</span>
+                            <span title="Smart TV"><i class="fas fa-tv text-gold"></i> TV</span>
+                            <span title="Salle de bain moderne"><i class="fas fa-shower text-gold"></i> Douche</span>
+                        </div>
+                        
+                        <a href="https://wa.me/243000000000?text=Bonjour,%20je%20souhaite%20réserver%20une%20Chambre%20Standard." target="_blank" class="block w-full text-center border border-gold text-gold py-3 rounded hover:bg-gold hover:text-deepBlack transition-colors font-medium">
+                            Réserver
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Chambre 2 -->
+                <div class="bg-darkGray rounded-lg overflow-hidden group reveal reveal-delay-1 relative transform md:-translate-y-4 border border-gold/20 shadow-[0_10px_30px_rgba(200,169,81,0.1)]">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gold z-10"></div>
+                    <div class="h-64 img-zoom-container relative">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Suite Executive" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-deepBlack/80 backdrop-blur px-3 py-1 text-gold text-sm font-semibold rounded">
+                            À partir de 180$
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-serif text-2xl font-bold text-gold">Suite Executive</h3>
+                            <i class="fas fa-star text-gold text-sm"></i>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2">Espace généreux, coin salon séparé et prestations haut de gamme pour les voyageurs exigeants.</p>
+                        
+                        <div class="flex items-center gap-4 mb-8 text-gray-300 text-sm">
+                            <span title="Lit King Size Premium"><i class="fas fa-bed text-gold"></i> King+</span>
+                            <span title="Espace Salon"><i class="fas fa-couch text-gold"></i> Salon</span>
+                            <span title="Mini-bar"><i class="fas fa-glass-martini-alt text-gold"></i> Bar</span>
+                            <span title="Baignoire"><i class="fas fa-bath text-gold"></i> Bain</span>
+                        </div>
+                        
+                        <a href="https://wa.me/243000000000?text=Bonjour,%20je%20souhaite%20réserver%20la%20Suite%20Executive." target="_blank" class="block w-full text-center bg-gold text-deepBlack py-3 rounded hover:bg-goldHover transition-colors font-semibold">
+                            Réserver
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Chambre 3 -->
+                <div class="bg-darkGray rounded-lg overflow-hidden group reveal reveal-delay-2">
+                    <div class="h-64 img-zoom-container relative">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" alt="Chambre Double Deluxe" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-deepBlack/80 backdrop-blur px-3 py-1 text-gold text-sm font-semibold rounded">
+                            À partir de 150$
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl font-bold mb-3">Double Deluxe</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2">Parfaite pour les couples ou les collègues en déplacement. Un cocon de douceur et de modernité.</p>
+                        
+                        <div class="flex items-center gap-4 mb-8 text-gray-300 text-sm">
+                            <span title="Deux lits ou grand lit"><i class="fas fa-bed text-gold"></i> 2 Lits</span>
+                            <span title="Climatisation"><i class="fas fa-snowflake text-gold"></i> Clim</span>
+                            <span title="Coffre-fort"><i class="fas fa-lock text-gold"></i> Coffre</span>
+                            <span title="Vue ville"><i class="fas fa-city text-gold"></i> Vue</span>
+                        </div>
+                        
+                        <a href="https://wa.me/243000000000?text=Bonjour,%20je%20souhaite%20réserver%20une%20Chambre%20Double%20Deluxe." target="_blank" class="block w-full text-center border border-gold text-gold py-3 rounded hover:bg-gold hover:text-deepBlack transition-colors font-medium">
+                            Réserver
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SERVICES -->
+    <section id="services" class="py-24 px-6 md:px-12 bg-darkGray border-y border-gray-800">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="reveal mb-16">
+                <span class="text-gold uppercase tracking-widest text-sm font-semibold mb-2 block">Nos Prestations</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold">Un service à la <span class="text-gold italic">hauteur</span></h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                <div class="reveal flex flex-col items-center p-6 hover:bg-deepBlack rounded-lg transition-colors border border-transparent hover:border-gold/30">
+                    <div class="w-16 h-16 rounded-full bg-deepBlack border border-gold flex items-center justify-center mb-4 text-gold text-2xl">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">Wi-Fi Haut Débit</h4>
+                    <p class="text-xs text-gray-400">Connexion fibre optique gratuite dans tout l'hôtel.</p>
+                </div>
+
+                <div class="reveal reveal-delay-1 flex flex-col items-center p-6 hover:bg-deepBlack rounded-lg transition-colors border border-transparent hover:border-gold/30">
+                    <div class="w-16 h-16 rounded-full bg-deepBlack border border-gold flex items-center justify-center mb-4 text-gold text-2xl">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">Restaurant</h4>
+                    <p class="text-xs text-gray-400">Gastronomie locale et internationale de qualité.</p>
+                </div>
+
+                <div class="reveal reveal-delay-2 flex flex-col items-center p-6 hover:bg-deepBlack rounded-lg transition-colors border border-transparent hover:border-gold/30">
+                    <div class="w-16 h-16 rounded-full bg-deepBlack border border-gold flex items-center justify-center mb-4 text-gold text-2xl">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">Réception 24/7</h4>
+                    <p class="text-xs text-gray-400">Notre équipe est à votre disposition à toute heure.</p>
+                </div>
+
+                <div class="reveal reveal-delay-1 flex flex-col items-center p-6 hover:bg-deepBlack rounded-lg transition-colors border border-transparent hover:border-gold/30">
+                    <div class="w-16 h-16 rounded-full bg-deepBlack border border-gold flex items-center justify-center mb-4 text-gold text-2xl">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">Parking Sécurisé</h4>
+                    <p class="text-xs text-gray-400">Stationnement privé sous haute surveillance.</p>
+                </div>
+
+                <div class="reveal flex flex-col items-center p-6 hover:bg-deepBlack rounded-lg transition-colors border border-transparent hover:border-gold/30 col-span-2 md:col-span-1 md:col-start-2 lg:col-span-1 lg:col-start-auto">
+                    <div class="w-16 h-16 rounded-full bg-deepBlack border border-gold flex items-center justify-center mb-4 text-gold text-2xl">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">Service Premium</h4>
+                    <p class="text-xs text-gray-400">Nettoyage quotidien et attention personnalisée.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALERIE -->
+    <section id="gallery" class="py-24 px-0 bg-deepBlack">
+        <div class="text-center mb-16 px-6 reveal">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">L'Hôtel en <span class="text-gold italic">Images</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Découvrez l'atmosphère unique de l'Ixoras Hotel avant même votre arrivée.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 grid-rows-2 gap-2 md:gap-4 h-[60vh] md:h-[80vh] px-2 md:px-4">
+            <!-- Large Image -->
+            <div class="col-span-2 row-span-2 img-zoom-container reveal rounded-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=80" alt="Intérieur Hôtel" class="w-full h-full object-cover">
+            </div>
+            <!-- Small Images -->
+            <div class="img-zoom-container reveal reveal-delay-1 rounded-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80" alt="Restaurant" class="w-full h-full object-cover">
+            </div>
+            <div class="img-zoom-container reveal reveal-delay-2 rounded-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80" alt="Salle de bain" class="w-full h-full object-cover">
+            </div>
+            <div class="img-zoom-container reveal reveal-delay-1 rounded-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=600&q=80" alt="Hall" class="w-full h-full object-cover">
+            </div>
+            <div class="img-zoom-container reveal reveal-delay-2 rounded-lg overflow-hidden">
+                <img src="./images/chambre_1.jpg" alt="Détail chambre" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. LOCALISATION -->
+    <section id="location" class="py-24 px-6 md:px-12 bg-darkGray relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-0 rounded-2xl overflow-hidden shadow-2xl reveal">
+                
+                <div class="lg:col-span-2 bg-deepBlack p-10 md:p-14 flex flex-col justify-center">
+                    <span class="text-gold uppercase tracking-widest text-sm font-semibold mb-2 block">Notre Emplacement</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold mb-6">Au cœur de <br/><span class="text-gold italic">Kinshasa</span></h2>
+                    
+                    <p class="text-gray-300 font-light mb-8 text-lg">
+                        Situé à Limete, un quartier résidentiel et stratégique, notre établissement vous offre un accès rapide aux centres d'affaires, institutions et aéroport, tout en préservant votre tranquillité.
+                    </p>
+
+                    <div class="space-y-4 text-gray-400 text-sm">
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-map-marker-alt text-gold mt-1"></i>
+                            <p>123 Avenue de la Paix, Limete<br>Kinshasa, RDC</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-phone-alt text-gold"></i>
+                            <p>+243 00 000 00 00</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-envelope text-gold"></i>
+                            <p>contact@ixoras-hotel.cd</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 h-[400px] lg:h-auto w-full">
+                    <!-- Google Maps Embed for Limete Kinshasa -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63654.49881622941!2d15.312154499999999!3d-4.35406565!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a6a3230c149ebbf%3A0xb7bf068832a884d6!2sLimete%2C%20Kinshasa%2C%20R%C3%A9publique%20d%C3%A9mocratique%20du%20Congo!5e0!3m2!1sfr!2s!4v1698240000000!5m2!1sfr!2s" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="grayscale hover:grayscale-0 transition-all duration-700">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. AVIS CLIENTS -->
+    <section id="testimonials" class="py-24 px-6 md:px-12 bg-deepBlack bg-opacity-90 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <i class="fas fa-star text-gold text-2xl mb-4"></i>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold">L'Avis de nos <span class="text-gold italic">Invités</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Avis 1 -->
+                <div class="bg-darkGray p-8 rounded-lg relative overflow-hidden reveal">
+                    <i class="fas fa-quote-left text-gray-700 quote-icon"></i>
+                    <div class="flex text-gold text-sm mb-4 relative z-10">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6 relative z-10">"Un personnel d'un grand professionnalisme. L'hôtel est un véritable havre de paix au milieu de l'effervescence de Kinshasa. Je recommande vivement pour les voyages d'affaires."</p>
+                    <div class="flex items-center gap-4 relative z-10">
+                        <div class="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center font-bold text-gold">MP</div>
+                        <div>
+                            <h5 class="font-bold text-sm">Marc P.</h5>
+                            <span class="text-xs text-gray-500">Voyageur d'affaires (France)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avis 2 -->
+                <div class="bg-darkGray p-8 rounded-lg relative overflow-hidden reveal reveal-delay-1 border border-gold/20">
+                    <i class="fas fa-quote-left text-gray-700 quote-icon"></i>
+                    <div class="flex text-gold text-sm mb-4 relative z-10">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6 relative z-10">"Les chambres sont impeccables, propres et très confortables. Le Wi-Fi fonctionne parfaitement, ce qui est rare. Le restaurant propose des plats délicieux. Séjour parfait."</p>
+                    <div class="flex items-center gap-4 relative z-10">
+                        <div class="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center font-bold text-gold">SK</div>
+                        <div>
+                            <h5 class="font-bold text-sm">Sarah K.</h5>
+                            <span class="text-xs text-gray-500">Touriste (Belgique)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avis 3 -->
+                <div class="bg-darkGray p-8 rounded-lg relative overflow-hidden reveal reveal-delay-2">
+                    <i class="fas fa-quote-left text-gray-700 quote-icon"></i>
+                    <div class="flex text-gold text-sm mb-4 relative z-10">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6 relative z-10">"Excellent séjour à l'Ixoras. La literie est digne des grands hôtels internationaux et la sécurité à l'entrée est très rassurante. J'y retournerai sans hésiter lors de mon prochain passage."</p>
+                    <div class="flex items-center gap-4 relative z-10">
+                        <div class="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center font-bold text-gold">EM</div>
+                        <div>
+                            <h5 class="font-bold text-sm">Emmanuel M.</h5>
+                            <span class="text-xs text-gray-500">Entrepreneur (RDC)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CTA FINAL -->
+    <section id="cta" class="py-24 px-6 relative flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1920&q=80" alt="Chambre de luxe" class="w-full h-full object-cover filter brightness-50">
+            <div class="absolute inset-0 bg-deepBlack bg-opacity-70"></div>
+        </div>
+        
+        <div class="relative z-10 text-center max-w-3xl mx-auto reveal">
+            <h2 class="font-serif text-5xl md:text-6xl font-bold mb-6 text-pureWhite">Prêt pour l'expérience <span class="text-gold italic">Ixoras</span> ?</h2>
+            <p class="text-xl text-gray-300 mb-10 font-light">Réservez dès maintenant votre séjour et profitez de nos tarifs exclusifs en direct.</p>
+            
+            <a href="https://wa.me/243000000000" target="_blank" class="inline-flex items-center gap-3 bg-gold text-deepBlack px-10 py-5 rounded hover:bg-goldHover transition-all font-bold text-lg tracking-wide shadow-[0_0_20px_rgba(200,169,81,0.4)] hover:shadow-[0_0_30px_rgba(200,169,81,0.6)] transform hover:-translate-y-1">
+                <i class="fab fa-whatsapp text-2xl"></i>
+                Réserver via WhatsApp
+            </a>
+            <p class="mt-4 text-sm text-gray-400 font-light">Réponse rapide de notre réception (24/7)</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-deepBlack border-t border-gray-800 pt-16 pb-8 px-6 md:px-12 text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            
+            <!-- Brand -->
+            <div class="col-span-1 md:col-span-1">
+                <a href="#" class="font-serif text-2xl font-bold text-gold tracking-widest uppercase block mb-4">
+                    Ixoras <span class="text-pureWhite font-light">Hotel</span>
+                </a>
+                <p class="mb-4">Votre confort, notre priorité à Kinshasa. Le luxe accessible et sécurisé pour vos séjours professionnels et personnels.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-8 h-8 rounded-full border border-gray-600 flex items-center justify-center hover:text-gold hover:border-gold transition-colors"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-gray-600 flex items-center justify-center hover:text-gold hover:border-gold transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-gray-600 flex items-center justify-center hover:text-gold hover:border-gold transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Liens -->
+            <div>
+                <h4 class="text-pureWhite font-bold mb-4 uppercase tracking-wider text-xs">Liens Rapides</h4>
+                <ul class="space-y-2">
+                    <li><a href="#about" class="hover:text-gold transition-colors">L'Hôtel</a></li>
+                    <li><a href="#rooms" class="hover:text-gold transition-colors">Chambres & Suites</a></li>
+                    <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+                    <li><a href="#gallery" class="hover:text-gold transition-colors">Galerie Photo</a></li>
+                </ul>
+            </div>
+
+            <!-- Informations -->
+            <div>
+                <h4 class="text-pureWhite font-bold mb-4 uppercase tracking-wider text-xs">Informations</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-gold transition-colors">Politique de confidentialité</a></li>
+                    <li><a href="#" class="hover:text-gold transition-colors">Conditions générales</a></li>
+                    <li><a href="#" class="hover:text-gold transition-colors">FAQ</a></li>
+                    <li>Check-in : 14h00 | Check-out : 12h00</li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h4 class="text-pureWhite font-bold mb-4 uppercase tracking-wider text-xs">Contact</h4>
+                <ul class="space-y-2">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-map-marker-alt text-gold mt-1"></i>
+                        <span>123 Avenue de la Paix, Limete, Kinshasa</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-phone-alt text-gold"></i>
+                        <span>+243 00 000 00 00</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-envelope text-gold"></i>
+                        <span>contact@ixoras-hotel.cd</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+            <p>&copy; 2026 Ixoras Hotel Kinshasa. Tous droits réservés.</p>
+            <p class="mt-2 md:mt-0">Design & Développement Premium by <a href="https://www.davidwawina.site" target="_blank" class="hover:text-gold transition-colors">David M. WAWINA</a></p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/243000000000" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_4px_15px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform duration-300">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Navbar Glassmorphism on Scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('nav-scrolled');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                }
+            });
+
+            // 2. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            const toggleMenu = () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+                document.body.classList.toggle('overflow-hidden');
+            };
+
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+            closeMenuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+            // 3. Scroll Reveal Animation
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Stop observing once revealed
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+            
+            // Trigger immediately for elements already in viewport (Hero text)
+            setTimeout(() => {
+                revealElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if(rect.top < window.innerHeight) {
+                        el.classList.add('active');
+                    }
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
